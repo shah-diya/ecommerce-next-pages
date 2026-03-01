@@ -4,7 +4,7 @@ interface Product {
   id: number;
   title: string;
   price: number;
-  image: string;
+  thumbnail: string;
 }
 
 export default function ProductCard({ product }: { product: Product }) {
@@ -12,16 +12,14 @@ export default function ProductCard({ product }: { product: Product }) {
     <div className="col-lg-3 col-md-6 col-sm-12 mb-4">
       <div className="card product-card h-100 text-center">
 
-        {/* Image Section */}
         <div className="product-image-wrapper">
           <img
-            src={product.image}
+            src={product.thumbnail}
             alt={product.title}
             className="product-image"
           />
         </div>
 
-        {/* Content */}
         <div className="card-body d-flex flex-column">
           <h6 className="product-title">
             {product.title.length > 40
@@ -33,7 +31,6 @@ export default function ProductCard({ product }: { product: Product }) {
             $ {product.price}
           </p>
 
-          {/* Push button to bottom */}
           <div className="mt-auto">
             <Link
               href={`/products/${product.id}`}

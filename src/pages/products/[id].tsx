@@ -11,11 +11,10 @@ export default function ProductDetail({ product }: ProductDetailProps) {
       <div className="card border-0 shadow-sm rounded-4 p-3 p-md-4">
         <div className="row align-items-center g-4">
 
-          {/* Product Image */}
           <div className="col-12 col-md-6">
             <div className="bg-light rounded-4 d-flex justify-content-center align-items-center p-3 p-md-5">
               <img
-                src={product.image}
+                src={product.thumbnail}
                 alt={product.title}
                 className="img-fluid"
                 style={{ maxHeight: "350px", objectFit: "contain" }}
@@ -23,7 +22,6 @@ export default function ProductDetail({ product }: ProductDetailProps) {
             </div>
           </div>
 
-          {/* Product Info */}
           <div className="col-12 col-md-6 text-center text-md-start">
             <h1 className="fw-semibold mb-3 fs-4 fs-md-3">
               {product.title}
@@ -34,7 +32,7 @@ export default function ProductDetail({ product }: ProductDetailProps) {
             </h2>
 
             <p className="text-muted mb-2">
-              ⭐ {product.rating?.rate} | Category: {product.category}
+              ⭐ {product.rating} | Category: {product.category}
             </p>
 
             <p className="text-secondary mb-4">
@@ -51,7 +49,7 @@ export default function ProductDetail({ product }: ProductDetailProps) {
                   id: product.id,
                   title: product.title,
                   price: product.price,
-                  image: product.image,
+                  thumbnail: product.thumbnail,
                 }}
               />
             </div>
@@ -65,12 +63,9 @@ export default function ProductDetail({ product }: ProductDetailProps) {
 
 export async function getServerSideProps(context: any) {
   const { id } = context.params;
-
   const product = await getProductById(id);
 
   return {
-    props: {
-      product,
-    },
+    props: { product },
   };
 }
